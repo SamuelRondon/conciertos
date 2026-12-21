@@ -181,14 +181,31 @@
   <div id="tl25"></div>
 </section>
 
+<div class="year-sep" id="y2024">
+  <span class="kicker">y más atrás todavía…</span>
+  <div class="yy" style="-webkit-text-stroke-color:var(--b)">2024</div>
+  <p>Menos shows, pero pesados: WOS en el estadio de Racing, Dillom, Travis Scott y Fito Páez cerrando el año en el Movistar Arena.</p>
+</div>
+
+<section id="stats24">
+  <h2 class="sec-title">2024 en números</h2>
+  <div class="stats" id="statsGrid24"></div>
+</section>
+
+<section id="timeline24">
+  <h2 class="sec-title">Show por show · 2024</h2>
+  <p class="sec-sub">Tocá cualquier tarjeta para verla en grande.</p>
+  <div id="tl24"></div>
+</section>
+
 
 
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
-  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
-<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a></nav>
+<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a></nav>
 
 <div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
 
@@ -328,6 +345,25 @@ const SHOWS25 = [
     chips:['Movistar Arena'], hot:true },
 ];
 SHOWS25.sort((a,b)=>a.d.localeCompare(b.d));
+const SHOWS24 = [
+  { d:'2024-04-20', artist:'WOS', sub:'', venue:'Estadio Presidente Perón · Racing', art:'wos.jpg', place:'racing.jpg',
+    pal:['#ff3d6e','#0a2a5a'], meme:'WOS llenando el Cilindro.',
+    desc:'WOS en el estadio de Racing, en Avellaneda, sábado 20 de abril a las 20 hs. Campo con acceso a popular, preventa 1. El primero de tus tres WOS: después vinieron Obras en 2025 e Ituzaingó en 2026.',
+    chips:['Ticketek','Campo · preventa 1'], hot:true },
+  { d:'2024-08-25', artist:'Dillom', sub:'', venue:'Movistar Arena · Villa Crespo', art:'dillom.jpg', place:'movistar.jpg',
+    pal:['#ff3d6e','#000'], meme:'Dillom en el Movistar. El primero de dos.',
+    desc:'Dillom en el Movistar Arena, domingo 25 de agosto a las 21 hs. Dos años después lo volviste a ver presentando La Nueva Violencia.',
+    chips:['Movistar Arena'] },
+  { d:'2024-09-09', artist:'Travis Scott', sub:'', venue:'Movistar Arena · Villa Crespo', art:'travis.jpg', place:'movistar.jpg',
+    pal:['#c98a3d','#1a0f00'], meme:'Travis Scott un lunes. It’s lit.',
+    desc:'Travis Scott en el Movistar Arena, lunes 9 de septiembre. El show internacional más grande de tu 2024.',
+    chips:['Movistar Arena'], hot:true },
+  { d:'2024-12-12', artist:'Fito Páez', sub:'', venue:'Movistar Arena · Villa Crespo', art:'fito.jpg', place:'movistar.jpg',
+    pal:['#ffcc33','#2a1000'], meme:'Fito Páez cerrando el año. Rock nacional puro.',
+    desc:'Fito Páez en el Movistar Arena, jueves 12 de diciembre a las 21 hs. Así cerraste el 2024.',
+    chips:['Movistar Arena'], hot:true },
+];
+SHOWS24.sort((a,b)=>a.d.localeCompare(b.d));
 SHOWS.sort((a,b)=>a.d.localeCompare(b.d));
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -371,7 +407,7 @@ function renderTL(el,list,key){
   });
 }
 const tl=document.getElementById('tl'), tl25=document.getElementById('tl25');
-renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25');
+renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24');
 
 // stats
 const venues=new Set(SHOWS.map(s=>s.venue.split(' · ')[0]));
@@ -394,6 +430,13 @@ const stats25=[
   {big:new Set(SHOWS25.filter(s=>/Estadio/.test(s.venue)).map(s=>s.venue.split(' · ')[0])).size,lbl:'estadios',tiny:'River, Obras y Ferro.',c:'var(--d)'},
 ];
 document.getElementById('statsGrid25').innerHTML=stats25.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
+
+const stats24=[
+  {big:SHOWS24.length,lbl:'conciertos',tiny:'Pocos, pero todos grandes.',c:'var(--b)'},
+  {big:SHOWS24.filter(s=>s.venue.startsWith('Movistar')).length,lbl:'en el Movistar Arena',tiny:'Dillom, Travis Scott y Fito Páez.',c:'var(--a)'},
+  {big:1,lbl:'estadio',tiny:'WOS en el Cilindro de Racing.',c:'var(--c)'},
+];
+document.getElementById('statsGrid24').innerHTML=stats24.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
 
 // months bars
 const counts=Array(12).fill(0); SHOWS.forEach(s=>counts[parse(s.d).getMonth()]++);
@@ -424,7 +467,7 @@ document.querySelectorAll('.card,[data-to],#months').forEach(el=>io.observe(el))
 
 // lightbox
 const lb=document.getElementById('lb'), lbCard=document.getElementById('lbCard');
-document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=(c.dataset.k==='25'?SHOWS25:SHOWS)[+c.dataset.i];
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24}[c.dataset.k]||SHOWS)[+c.dataset.i];
   lbCard.innerHTML=media(s,true)+bodyHTML(s); lb.classList.add('open');});
 const close=()=>lb.classList.remove('open');
 document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb)close()});
