@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi 2026 en vivo · Conciertos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a10; --ink:#f4f1ea; --dim:#a39fb0; --line:#2a2733;
+    --a:#ff3d6e; --b:#ffcc33; --c:#38e0c2; --d:#8b6cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;padding:6rem 1.5rem 4rem;overflow:hidden}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 14s ease-in-out infinite}
+  .b1{width:520px;height:520px;background:var(--a);top:-120px;left:-120px}
+  .b2{width:460px;height:460px;background:var(--d);bottom:-140px;right:-100px;animation-delay:-5s}
+  .b3{width:300px;height:300px;background:var(--b);top:40%;left:55%;animation-delay:-9s;opacity:.3}
+  @keyframes float{50%{transform:translate(40px,-30px) scale(1.08)}}
+  .hero-inner{position:relative;z-index:2;max-width:980px}
+  .kicker{font-family:'Permanent Marker',cursive;color:var(--b);font-size:1.4rem;transform:rotate(-3deg);display:inline-block;margin-bottom:1rem}
+  .hero h1{font-family:Anton,Impact,sans-serif;font-size:clamp(3.2rem,11vw,9.5rem);line-height:.88;text-transform:uppercase;letter-spacing:.01em}
+  .hero h1 .num{color:var(--a);display:inline-block;min-width:1.2ch}
+  .hero h1 .out{-webkit-text-stroke:2px var(--ink);color:transparent}
+  .hero p.lead{margin:1.6rem auto 0;max-width:620px;color:var(--dim);font-size:1.12rem;line-height:1.6}
+  .ticket-strip{margin-top:2.4rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+  .ticket-strip span{border:1px dashed #ffffff44;border-radius:999px;padding:.45rem 1rem;font-size:.85rem;color:#ddd}
+  .scroll-cue{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;z-index:2;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+
+  /* ---------- STATS ---------- */
+  section{padding:5rem 1.5rem;max-width:1200px;margin:0 auto}
+  .sec-title{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.2rem,6vw,4.2rem);line-height:.95;margin-bottom:.6rem}
+  .sec-sub{color:var(--dim);margin-bottom:2.4rem;max-width:640px;line-height:1.6}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .stat{background:linear-gradient(160deg,#1a1722,#121018);border:1px solid var(--line);border-radius:22px;padding:1.6rem;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--accent,var(--a));opacity:.18}
+  .stat .big{font-family:Anton,Impact,sans-serif;font-size:3.6rem;line-height:1;color:var(--accent,var(--a))}
+  .stat .lbl{font-weight:800;margin-top:.4rem}
+  .stat .tiny{color:var(--dim);font-size:.88rem;margin-top:.35rem;line-height:1.45}
+
+  /* ---------- MONTH BAR ---------- */
+  .months{display:grid;grid-template-columns:repeat(12,1fr);gap:.5rem;align-items:end;height:220px;margin-top:1rem}
+  .m{display:flex;flex-direction:column;align-items:center;gap:.5rem;height:100%;justify-content:flex-end}
+  .m .bar{width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--a),var(--d));min-height:6px;transition:height 1.2s cubic-bezier(.2,.9,.2,1);height:0}
+  .m .bar.zero{background:#2a2733}
+  .m .ct{font-family:Anton;font-size:1.2rem}
+  .m .mn{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- TIMELINE ---------- */
+  .month-head{display:flex;align-items:baseline;gap:1rem;margin:3.2rem 0 1.2rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+  .month-head h3{font-family:Anton;text-transform:uppercase;font-size:2.4rem;letter-spacing:.02em}
+  .month-head small{color:var(--dim)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.4rem}
+  .card{background:#14121b;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+        transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s, box-shadow .3s;cursor:pointer}
+  .card.in{transform:none;opacity:1}
+  .card:hover{box-shadow:0 20px 60px -20px var(--glow,#ff3d6e88);transform:translateY(-4px)}
+  .media{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;grid-template-columns:1fr}
+  .media.duo{grid-template-columns:1.4fr 1fr;gap:3px;background:#000}
+  .media.n3{grid-template-columns:1fr 1fr 1fr;gap:3px;background:#000}
+  .media.n2{grid-template-columns:1fr 1fr;gap:3px;background:#000}
+  .media.n4{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;gap:3px;background:#000}
+  .year-sep{text-align:center;padding:7rem 1.5rem 1rem;position:relative}
+  .year-sep .yy{font-family:Anton;font-size:clamp(6rem,22vw,16rem);line-height:.8;-webkit-text-stroke:2px var(--c);color:transparent;opacity:.9}
+  .year-sep p{color:var(--dim);max-width:620px;margin:1rem auto 0;line-height:1.6}
+  .year-sep .kicker{margin-bottom:.4rem}
+  .jump{position:fixed;right:1rem;bottom:1rem;z-index:60;display:flex;gap:.4rem}
+  .jump a{background:#14121bdd;border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;font-weight:800;font-size:.85rem;text-decoration:none;backdrop-filter:blur(6px)}
+  .jump a:hover{border-color:var(--a)}
+  .media .ph{background-size:cover;background-position:center;position:relative;transition:transform 1s}
+  .card:hover .media .ph{transform:scale(1.05)}
+  .media .ph .cap{position:absolute;left:.6rem;bottom:.6rem;font-size:.66rem;background:#000a;padding:.2rem .5rem;border-radius:6px;color:#ddd;text-transform:uppercase;letter-spacing:.06em}
+  .cover{display:grid;place-items:center;text-align:center;padding:1.2rem;position:relative;overflow:hidden}
+  .cover .nm{font-family:Anton;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.9;position:relative;z-index:2;text-shadow:0 4px 30px #0008;word-break:break-word}
+  .cover .rings{position:absolute;inset:-40%;background:repeating-radial-gradient(circle at 50% 50%,#ffffff10 0 2px,transparent 2px 22px);animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .meme{position:absolute;top:.8rem;left:.8rem;right:.8rem;z-index:3;font-family:Anton;text-transform:uppercase;font-size:1.05rem;line-height:1.05;
+        color:#fff;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;letter-spacing:.02em}
+  .date-badge{position:absolute;right:.8rem;bottom:.8rem;z-index:3;background:var(--ink);color:#000;border-radius:14px;padding:.4rem .7rem;text-align:center;line-height:1;box-shadow:0 6px 20px #0007}
+  .date-badge b{font-family:Anton;font-size:1.7rem;display:block}
+  .date-badge i{font-style:normal;font-size:.68rem;font-weight:800;text-transform:uppercase}
+  .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .body h4{font-family:Anton;text-transform:uppercase;font-size:1.65rem;line-height:1;letter-spacing:.01em}
+  .venue{color:var(--c);font-weight:600;font-size:.95rem}
+  .desc{color:#cfcbd8;font-size:.94rem;line-height:1.55}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+  .chip{font-size:.72rem;border:1px solid #ffffff2a;border-radius:999px;padding:.25rem .65rem;color:#ddd}
+  .chip.warn{border-color:#ffcc3388;color:var(--b)}
+  .chip.hot{border-color:#ff3d6e88;color:var(--a)}
+
+  /* ---------- PODIUM ---------- */
+  .podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+  .pod{border-radius:24px;padding:1.6rem;position:relative;overflow:hidden;border:1px solid var(--line);background:#14121b}
+  .pod .rank{font-family:Anton;font-size:5rem;line-height:.8;opacity:.18;position:absolute;right:1rem;top:1rem}
+  .pod h5{font-family:Anton;text-transform:uppercase;font-size:2rem;line-height:1}
+  .pod .times{font-family:'Permanent Marker';color:var(--b);font-size:1.3rem;margin:.4rem 0 .8rem}
+  .pod ul{list-style:none;color:var(--dim);font-size:.9rem;line-height:1.7}
+
+  /* ---------- PARTIES / NOTES ---------- */
+  .party-row{display:flex;gap:1rem;flex-wrap:wrap}
+  .party{flex:1 1 220px;border:1px dashed #ffffff33;border-radius:20px;padding:1.2rem 1.3rem;background:repeating-linear-gradient(135deg,#ffffff05 0 10px,transparent 10px 20px)}
+  .party b{font-family:Anton;font-size:1.4rem;text-transform:uppercase;display:block}
+  .party span{color:var(--dim);font-size:.88rem}
+  .notes{background:#16141d;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:16px;padding:1.4rem 1.6rem;line-height:1.7;color:#d8d4e2}
+  .notes li{margin-left:1.1rem}
+  footer{padding:3rem 1.5rem 4rem;text-align:center;color:var(--dim);font-size:.8rem;line-height:1.7;border-top:1px solid var(--line)}
+  footer .credits{max-width:900px;margin:1rem auto 0;font-size:.72rem;opacity:.8}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lb{position:fixed;inset:0;background:#000d;backdrop-filter:blur(8px);z-index:100;display:none;place-items:center;padding:1.5rem}
+  .lb.open{display:grid}
+  .lb-card{max-width:760px;width:100%;background:#14121b;border:1px solid var(--line);border-radius:28px;overflow:hidden;animation:pop .35s cubic-bezier(.2,.9,.2,1.2)}
+  @keyframes pop{from{transform:scale(.9);opacity:0}}
+  .lb-card .media{aspect-ratio:16/9}
+  .lb-card .body{padding:1.6rem 1.8rem 1.8rem}
+  .lb-card .body h4{font-size:2.4rem}
+  .lb-close{position:absolute;top:1rem;right:1.2rem;font-size:2rem;background:none;border:0;color:#fff;cursor:pointer}
+  @media (max-width:640px){ .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-inner">
+    <span class="kicker">Samuel, ¿te acordás de este año?</span>
+    <h1>Fuiste a <span class="num" id="heroNum">0</span><br><span class="out">conciertos</span><br>en 2026</h1>
+    <p class="lead">Lo saqué de mis entradas: Passline, All Access, DF Entertainment, LivePass, Venti, Enigma, Alpogo y Movistar Arena. De Bad Bunny en River a Doly Flackko en Groove. Esta es tu temporada.</p>
+    <div class="ticket-strip">
+      <span>🎟️ Passline</span><span>🎟️ All Access · DF</span><span>🎟️ LivePass</span><span>🎟️ Venti</span><span>🎟️ Enigma</span><span>🎟️ Alpogo</span><span>🎟️ Movistar Arena</span>
+    </div>
+  </div>
+  <div class="scroll-cue">bajá ↓</div>
+</header>
+
+<section id="stats">
+  <h2 class="sec-title">Tu año en números</h2>
+  <p class="sec-sub">Lo que dicen los tickets, sin exagerar ni un poco.</p>
+  <div class="stats" id="statsGrid"></div>
+  <div class="months" id="months"></div>
+</section>
+
+<section id="timeline">
+  <h2 class="sec-title">Show por show</h2>
+  <p class="sec-sub">Tocá cualquier tarjeta para verla en grande.</p>
+  <div id="tl"></div>
+</section>
+
+<section id="podio">
+  <h2 class="sec-title">Tu podio 2026</h2>
+  <p class="sec-sub">Los que más veces viste en vivo. La fidelidad existe.</p>
+  <div class="podium" id="podium"></div>
+</section>
+
+
+
+<div class="year-sep" id="y2025">
+  <span class="kicker">y antes de todo esto…</span>
+  <div class="yy">2025</div>
+  <p>El año previo también tuvo lo suyo: Kendrick en River, Trueno en Ferro, Bandalos Chinos con revancha incluida y muchas noches de under. Las joyitas que encontré en tus correos.</p>
+</div>
+
+<section id="stats25">
+  <h2 class="sec-title">2025 en números</h2>
+  <div class="stats" id="statsGrid25"></div>
+</section>
+
+<section id="timeline25">
+  <h2 class="sec-title">Show por show · 2025</h2>
+  <p class="sec-sub">Tocá cualquier tarjeta para verla en grande.</p>
+  <div id="tl25"></div>
+</section>
+
+
+
+<footer>
+  Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+</footer>
+
+<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a></nav>
+
+<div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
+
+<script>
+const F = 'fotos/';
+const SHOWS = [
+  { d:'2026-02-14', artist:'Bad Bunny', sub:'', venue:'Estadio Monumental · River Plate', art:'badbunny.jpg', place:'river.jpg',
+    pal:['#ff3d6e','#2b0a3d'], meme:'San Valentín con Bad Bunny en River. El año arrancó perreando.',
+    desc:'Tu primer show del año, el sábado 14 de febrero a las 20 hs: Bad Bunny en River, el día de los enamorados. Dos entradas de campo trasero compradas en mayo de 2025, casi nueve meses de espera.',
+    chips:['All Access · DF Entertainment','Campo trasero','2 entradas'], hot:true },
+  { d:'2026-02-16', artist:'FRO!', sub:'Frozouda · show gratuito', venue:'Usina del Arte · La Boca', art:'fro.jpg', place:'usina.jpg',
+    pal:['#38e0c2','#ff3d6e'], meme:'FRO! gratis en la Usina. Carnaval con rage.',
+    desc:'FRO! (Frozouda) en la Plaza Usina, lunes 16 de febrero de carnaval a las 20:30, dentro del ciclo Cultura de Verano. Entrada libre y gratuita. Dos días después de Bad Bunny, y en octubre lo volviste a ver en C Art Media.',
+    chips:['Usina del Arte','Entrada gratis 🎁','Cultura de Verano'] },
+  { d:'2026-03-21', artist:'Doly Flackko, Emirsito & Clúster', sub:'', venue:'Groove · Palermo', art:['doly.jpg','emirsito.jpg','cluster.jpg'], caps:['Doly Flackko','Emirsito','Clúster'], place:null,
+    pal:['#ff3d6e','#8b6cff'], meme:'Al día siguiente de LOLO, a Groove. Finde largo.',
+    desc:'Doly Flackko, Emirsito y Clúster en Palermo Groove, la noche siguiente a LOLO en Niceto. Último lote general, comprado el día antes. Primera de tus cuatro visitas a Groove en el año.',
+    chips:['Passline','Último lote · $25.000'] },
+  { d:'2026-03-27', artist:'AC/DC', sub:'', venue:'Estadio Monumental · River Plate', art:'acdc.jpg', place:'river.jpg',
+    pal:['#ff2a2a','#1a0000'], meme:'Fuiste a ver a AC/DC en River. Sí, eso pasó.',
+    desc:'La más grande del año. Platea Preferencial San Martín Inferior, sección 106, fila 5, asiento 26 (con visión restringida, pero quién se fija). Rock de estadio de verdad.',
+    chips:['All Access · DF Entertainment','Platea San Martín','🔥 La más cara del año'], hot:true },
+  { d:'2026-03-20', artist:'LOLO', sub:'', venue:'Niceto Club · Palermo', art:'lolo.jpg', place:null,
+    pal:['#38e0c2','#1b3cff'], meme:'LOLO en Niceto. Marzo arrancó con todo.',
+    desc:'LOLO en Niceto Club, viernes 20 de marzo, el primer show después de Bad Bunny y FRO!. Entrada sacada en Venti doce días antes. El primero de dos LOLO del año: en noviembre repetiste en Vorterix.',
+    chips:['Venti','$12.000'] },
+  { d:'2026-04-17', artist:'Pabloxo', sub:'', venue:'Uniclub · Almagro', art:'pabloxo.jpg', place:null,
+    pal:['#ff8a3d','#8b6cff'], meme:'Uniclub un viernes. Plan de los buenos.',
+    desc:'Pabloxo en Uniclub (Guardia Vieja 3360), viernes 17 de abril a las 19 hs. Entrada sacada en Alpogo a mediados de marzo.',
+    chips:['Alpogo','$18.400'] },
+  { d:'2026-04-30', artist:'CERO*', sub:'', venue:'Groove · Palermo', art:'cero.jpg', place:null,
+    pal:['#ffcc33','#ff3d6e'], meme:'Cero* en Groove. El comienzo de una obsesión.',
+    desc:'Preventa III para Cero* en Groove, un jueves de abril. El primero de tres Cero* del año. Ya tenía pinta de favorito.',
+    chips:['Passline','Preventa III · $20.000'] },
+  { d:'2026-05-15', artist:'Turrobaby', sub:'', venue:'Groove · Palermo', art:'turrobaby.jpg', place:null,
+    pal:['#8b6cff','#ff8a3d'], meme:'Entrada regalada = la mejor entrada.',
+    desc:'Turrobaby en Groove, viernes 15 de mayo. La entrada vino de regalo: te la pasó una amiga. Tercera visita a Groove en el año.',
+    chips:['Passline','Entrada de regalo 🎁'] },
+  { d:'2026-05-31', artist:'Airbag', sub:'El Club de la Pelea II', venue:'Estadio José Amalfitani · Vélez', art:'airbag.jpg', place:'velez.jpg',
+    pal:['#00b3ff','#002244'], meme:'Los Sardelli en Vélez. Estadio lleno, garganta rota.',
+    desc:'Airbag en Vélez, domingo 31 de mayo a las 21 hs: la cuarta fecha que agregaron después de agotar el 23, el 24 y el 30. Campo general. Una semana después de WOS en Ituzaingó.',
+    chips:['All Access · DF Entertainment','Campo general · $70.000'], hot:true },
+  { d:'2026-05-23', artist:'WOS', sub:'', venue:'Ituzaingó · Buenos Aires', art:'wos.jpg', place:'ituzaingo.jpg',
+    pal:['#ff3d6e','#111'], meme:'WOS jugando de local en el oeste.',
+    desc:'WOS en Ituzaingó: puertas a las 19, show a las 21. Entrada de LivePass comprada en marzo.',
+    chips:['LivePass'] },
+  { d:'2026-06-19', artist:'Serú Girán', sub:'', venue:'Movistar Arena · Villa Crespo', art:'serugiran.jpg', place:'movistar.jpg',
+    pal:['#ffcc33','#3a2200'], meme:'Viste a Serú Girán. Historia del rock nacional en vivo.',
+    desc:'Serú Girán en el Movistar Arena, viernes 19 de junio a las 21 hs. Entrada comprada en marzo.',
+    chips:['Movistar Arena'], hot:true },
+  { d:'2026-08-15', artist:'Soda Stereo', sub:'', venue:'Movistar Arena · Villa Crespo', art:'sodastereo.jpg', place:'movistar.jpg',
+    pal:['#38e0c2','#1a0033'], meme:'Soda Stereo. Gracias totales.',
+    desc:'Soda Stereo en el Movistar Arena, sábado 15 de agosto a las 21 hs. Campo parado, entrada comprada en noviembre de 2025.',
+    chips:['Movistar Arena','Campo parado · $80.000'], hot:true },
+  { d:'2026-08-23', artist:'Cero* x Enzocerobulto', sub:'', venue:'Teatro Vorterix · Colegiales', art:['cero.jpg','enzocerobulto.jpg'], caps:['Cero*','Enzocerobulto'], place:null,
+    pal:['#ffcc33','#38e0c2'], meme:'Cero* otra vez. Ya no es casualidad.',
+    desc:'Cero* con Enzocerobulto en el Teatro Vorterix, domingo 23 de agosto. Dos entradas generales: fuiste acompañado.',
+    chips:['All Access · DF Entertainment','2 entradas'] },
+  { d:'2026-10-02', artist:'FRO!', sub:'', venue:'C Art Media · Chacarita', art:'fro.jpg', place:null,
+    pal:['#38e0c2','#8b6cff'], meme:'FRO! en C Art Media. Plan de a dos.',
+    desc:'FRO! en C Art Media, viernes 2 de octubre. Dos entradas General Tier 2, compradas en junio con meses de anticipación. Segunda vez con FRO! en el año, después de la Usina en febrero.',
+    chips:['All Access · DF Entertainment','2 entradas'] },
+  { d:'2026-10-21', artist:'Iron Maiden', sub:'', venue:'Estadio Tomás A. Ducó · Huracán', art:'ironmaiden.jpg', place:'huracan.jpg',
+    pal:['#c40000','#1a1a1a'], meme:'Up the Irons en Parque Patricios.',
+    desc:'Iron Maiden en Huracán: puertas a las 16, show a las 21. Hubo varias compras en LivePass (febrero y junio), así que seguramente fuiste con banda.',
+    chips:['LivePass','Varias compras'], hot:true },
+  { d:'2026-11-05', artist:'Def Leppard', sub:'', venue:'Movistar Arena · Villa Crespo', art:'defleppard.jpg', place:'movistar.jpg',
+    pal:['#ff3d6e','#101040'], meme:'Def Leppard un jueves. Pour some sugar on me.',
+    desc:'Def Leppard en el Movistar Arena, jueves 5 de noviembre. Entrada comprada en junio. Al otro día te esperaba LOLO.',
+    chips:['Movistar Arena'], hot:true },
+  { d:'2026-11-06', artist:'LOLO', sub:'', venue:'Teatro Vorterix · Colegiales', art:'lolo.jpg', place:null,
+    pal:['#1b3cff','#38e0c2'], meme:'LOLO, segunda vuelta. Ahora en Vorterix.',
+    desc:'LOLO en Vorterix, viernes 6 de noviembre a las 19 hs. Repetiste después de Niceto en marzo.',
+    chips:['All Access · DF Entertainment','$17.000'] },
+  { d:'2026-11-20', artist:'Doly Flackko, Clúster & Emirsito', sub:'', venue:'Groove · Palermo', art:['doly.jpg','cluster.jpg','emirsito.jpg'], caps:['Doly Flackko','Clúster','Emirsito'], place:null,
+    pal:['#ff3d6e','#ffcc33'], meme:'Mismo combo que en marzo. Cerraste el círculo.',
+    desc:'La revancha de marzo: Doly Flackko, Clúster y Emirsito otra vez en Groove. Cuarta visita a Groove en el año.',
+    chips:['Passline','General · $25.000'] },
+  { d:'2026-10-12', artist:'Bajo Zero', sub:'Festival de trap · primera edición · varios artistas, entre ellos Cero*', also:['Cero*'], venue:'Club Zone · San Miguel', art:'cero.jpg', caps:['Cero*'], place:'sanmiguel.jpg',
+    pal:['#7fe7ff','#2b3bff'], meme:'Estuviste en el primer Bajo Zero. Fundador.',
+    desc:'Bajo Zero, festival de trap: un solo evento con muchos artistas en el mismo escenario. Fue la primera edición, el lunes feriado 12 de octubre en Club Zone, San Miguel. Fuiste en el micro de Tu Traslado desde CABA, ida y vuelta, y entre todos los que tocaron estuvo Cero*. La segunda edición fue en diciembre, pero vos estuviste en la primera.',
+    chips:['Venti','Festival · cuenta como 1 show','1ª edición','Micro desde CABA'] },
+  { d:'2026-12-13', artist:'Dillom', sub:'La Nueva Violencia', venue:'Estadio Malvinas Argentinas · Paternal', art:'dillom.jpg', place:null,
+    pal:['#ff3d6e','#000'], meme:'La Nueva Violencia, en vivo y en directo.',
+    desc:'Dillom presentando La Nueva Violencia en el Estadio Malvinas Argentinas, domingo 13 de diciembre. Entradas de campo compradas en 2025; el show se reprogramó y por fin llegó. El QR se habilitó ese mismo día.',
+    chips:['Enigma Tickets','Campo','Reprogramado'] },
+  { d:'2026-12-18', artist:'CERO*', sub:'', venue:'C Art Media · Chacarita', art:'cero.jpg', place:null,
+    pal:['#ffcc33','#8b6cff'], meme:'Tercer Cero* del año. Cierre de temporada.',
+    desc:'El último del año: Cero* en C Art Media, viernes 18 de diciembre a las 19. Tercera vez con Cero* en 2026. Así se cierra un año.',
+    chips:['Passline','General · $22.000'] },
+];
+
+const SHOWS25 = [
+  { d:'2025-04-06', artist:'Quilmes Rock 2025', sub:'Día 2 · Tecnópolis', venue:'Tecnópolis · Villa Martelli', art:'quilmesrata.jpg', caps:['la rata del Quilmes'], place:'quilmesrock.jpg',
+    pal:['#ffcc33','#7a1500'], meme:'Quilmes Rock. Un día entero de rock nacional.',
+    desc:'Tu primer concierto de 2025 en los mails: Quilmes Rock en Tecnópolis, entrada General Día 2 (etapa 3), comprada en marzo por Enigma. Un festival entero, varios escenarios y muchas bandas en un solo día.',
+    chips:['Enigma Tickets','Festival · cuenta como 1 show','$92.000'] },
+  { d:'2025-08-14', artist:'Bandalos Chinos', sub:'', venue:'Movistar Arena · Villa Crespo', art:'bandalos.jpg', place:'movistar.jpg',
+    pal:['#ff3d6e','#1a0a20'], meme:'Bandalos Chinos: la revancha.',
+    desc:'La joyita del año. En marzo compraste la entrada, se canceló por no validar el pago a tiempo y tuviste que pelear el reembolso. En julio la volviste a sacar y el jueves 14 de agosto estuviste igual en el Movistar Arena.',
+    chips:['Movistar Arena','Revancha'], hot:true },
+  { d:'2025-08-30', artist:'Cosmic Kid', sub:'', venue:'Teatro Vorterix · Colegiales', art:'cosmickid.jpg', place:null,
+    pal:['#38e0c2','#1b3cff'], meme:'Cosmic Kid en Vorterix. Viaje espacial.',
+    desc:'Cosmic Kid en el Teatro Vorterix, sábado 30 de agosto a las 20 hs. Entrada comprada a fines de julio por All Access.',
+    chips:['All Access · DF Entertainment'] },
+  { d:'2025-10-04', artist:'Kendrick Lamar', sub:'', venue:'Estadio Monumental · River Plate', art:'kendrick.jpg', place:'river.jpg',
+    pal:['#ff2a2a','#000'], meme:'Kendrick en River. Not like us.',
+    desc:'Kendrick Lamar en River, sábado 4 de octubre a las 20 hs, campo general. El show grande del 2025.',
+    chips:['All Access · DF Entertainment','Campo general · $85.000'], hot:true },
+  { d:'2025-10-25', artist:'El Terror del Under', sub:'', venue:'Beatflow BBB · Buenos Aires', art:'terror.jpg', caps:['el terror'], place:null,
+    pal:['#c40000','#100010'], meme:'El Terror del Under. Halloween adelantado.',
+    desc:'El Terror del Under en Beatflow BBB, sábado 25 de octubre. Entrada general a $6.000: lo más under del año.',
+    chips:['Passline','General · $6.000'] },
+  { d:'2025-11-14', artist:'Clúster', sub:'presenta MUY IMBÉCIL', venue:'Uniclub · Almagro', art:['cluster.jpg','muyimbecil.jpg'], caps:['Clúster','MUY IMBÉCIL'], place:null,
+    pal:['#ffcc33','#2b3bff'], meme:'Clúster presentando MUY IMBÉCIL.',
+    desc:'Clúster presentando su disco MUY IMBÉCIL en Uniclub, viernes 14 de noviembre a las 19 hs. Antes de verlos dos veces en Groove en 2026.',
+    chips:['Alpogo','$16.100'] },
+  { d:'2025-11-19', artist:'CERO*', sub:'Pre-escucha oficial · MEGAE', venue:'Uniclub · Almagro', art:'cero.jpg', place:null,
+    pal:['#ffcc33','#8b6cff'], meme:'Cero* antes que nadie: la pre-escucha.',
+    desc:'Cero* en Uniclub, miércoles 19 de noviembre a las 19 hs: la pre-escucha oficial de MEGAE, escuchando lo nuevo antes de que salga. Cinco días después de Clúster en el mismo lugar, y el comienzo de tu racha de Cero*: en 2026 lo viste cuatro veces más.',
+    chips:['Alpogo','General · $5.750'] },
+  { d:'2025-11-27', artist:'WOS', sub:'', venue:'Estadio Obras Sanitarias · Núñez', art:'wos.jpg', place:null,
+    pal:['#ff3d6e','#111'], meme:'WOS en Obras, el templo del rock.',
+    desc:'WOS en el Estadio Obras, jueves 27 de noviembre a las 21 hs. Entrada por Coolco comprada en octubre. Medio año después lo volviste a ver en Ituzaingó.',
+    chips:['Coolco'] },
+  { d:'2025-12-08', artist:'FRO!', sub:'', venue:'Niceto Club · Palermo', art:'fro.jpg', place:null,
+    pal:['#38e0c2','#8b6cff'], meme:'FRO! en Niceto, lunes feriado.',
+    desc:'FRO! en Niceto Club, lunes feriado 8 de diciembre a las 20:30. Preventa 2. En octubre de 2026 lo repetiste en C Art Media.',
+    chips:['Passline','Preventa 2 · $12.000'] },
+  { d:'2025-12-11', artist:'Trueno', sub:'', venue:'Estadio Ferro Carril Oeste · Caballito', art:'trueno.jpg', place:null,
+    pal:['#ffcc33','#001a40'], meme:'Trueno en Ferro. Atrevido.',
+    desc:'Trueno en el Estadio de Ferro, jueves 11 de diciembre, en el campo. Entrada comprada en agosto por Enigma.',
+    chips:['Enigma Tickets','Campo · $57.500'], hot:true },
+  { d:'2025-12-17', artist:'Duki', sub:'cierre del Ameri World Tour', venue:'Movistar Arena · Villa Crespo', art:'duki.jpg', place:'movistar.jpg',
+    pal:['#ff3d6e','#1a1a1a'], meme:'Duki cerrando el año. Sheesh.',
+    desc:'Duki cerrando su gira 2025 en el Movistar Arena (tocó el 17 y el 18 de diciembre), entrada general, puertas a las 19 y show a las 21. Así terminó tu 2025.',
+    chips:['Movistar Arena'], hot:true },
+];
+SHOWS25.sort((a,b)=>a.d.localeCompare(b.d));
+SHOWS.sort((a,b)=>a.d.localeCompare(b.d));
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+
+function cover(s, big){
+  const [c1,c2]=s.pal;
+  return `<div class="cover" style="background:radial-gradient(120% 90% at 20% 10%, ${c1}, transparent 60%), linear-gradient(135deg, ${c2}, #0b0a10)"><div class="rings"></div><div class="nm" style="font-size:${big?'4rem':''}">${s.artist}</div></div>`;
+}
+function media(s, big){
+  const arts=[].concat(s.art||[]);
+  const caps=s.caps||[];
+  const artHTML = arts.length ? arts.map((a,i)=>`<div class="ph" style="background-image:url('${F+a}')"><span class="cap">${caps[i]|| (arts.length>1?'':'artista')}</span></div>`).join('') : cover(s,big);
+  const place = s.place ? `<div class="ph" style="background-image:url('${F+s.place}')"><span class="cap">el lugar</span></div>` : '';
+  const n=(arts.length||1)+(place?1:0);
+  const cls = n===1?'':(n===2&&arts.length<=1?'duo':(n===2?'n2':(n===3?'n3':'n4')));
+  const dt=parse(s.d);
+  return `<div class="media ${cls}">${artHTML}${place}
+    <div class="meme">${s.meme}</div>
+    <div class="date-badge"><b>${s.approx?'?':dt.getDate()}</b><i>${MES3[dt.getMonth()]}</i></div></div>`;
+}
+function bodyHTML(s){
+  const dt=parse(s.d);
+  const when = s.approx ? `${MES[dt.getMonth()]} ${dt.getFullYear()}` : `${DIA[dt.getDay()]} ${dt.getDate()} de ${MES[dt.getMonth()]}`;
+  const chips = s.chips.map(c=>`<span class="chip ${s.hot&&c.includes('🔥')?'hot':''}">${c}</span>`).join('') + (s.warn?`<span class="chip warn">⚠ ${s.warn}</span>`:'');
+  return `<div class="body"><h4>${s.artist}</h4>${s.sub?`<div style="color:var(--dim);font-size:.85rem;margin-top:-.3rem">${s.sub}</div>`:''}
+    <div class="venue">📍 ${s.venue} · ${when}</div><p class="desc">${s.desc}</p><div class="chips">${chips}</div></div>`;
+}
+
+// timeline
+function renderTL(el,list,key){
+  const byMonth={};
+  list.forEach((s,i)=>{ const m=parse(s.d).getMonth(); (byMonth[m]=byMonth[m]||[]).push(i); });
+  Object.keys(byMonth).sort((a,b)=>a-b).forEach(m=>{
+    const n=byMonth[m].length;
+    el.insertAdjacentHTML('beforeend',`<div class="month-head"><h3>${MES[m]}</h3><small>${n} ${n>1?'shows':'show'}</small></div><div class="grid" data-m="${m}"></div>`);
+    const g=el.querySelector(`.grid[data-m="${m}"]`);
+    byMonth[m].forEach(i=>{ const s=list[i];
+      g.insertAdjacentHTML('beforeend',`<article class="card" data-k="${key}" data-i="${i}" style="--glow:${s.pal[0]}88">${media(s)}${bodyHTML(s)}</article>`); });
+  });
+}
+const tl=document.getElementById('tl'), tl25=document.getElementById('tl25');
+renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25');
+
+// stats
+const venues=new Set(SHOWS.map(s=>s.venue.split(' · ')[0]));
+const groove=SHOWS.filter(s=>s.venue.startsWith('Groove')).length;
+const stadiums=new Set(SHOWS.filter(s=>/Estadio/.test(s.venue)).map(s=>s.venue.split(' · ')[0])).size;
+const stats=[
+  {big:SHOWS.length,lbl:'conciertos',tiny:'De febrero a diciembre, casi dos por mes.',c:'var(--a)'},
+  {big:venues.size,lbl:'lugares distintos',tiny:'De estadios a clubes chicos, de la Usina a San Miguel.',c:'var(--c)'},
+  {big:groove,lbl:'veces en Groove',tiny:'Ya te tendrían que dar la llave de Palermo Groove.',c:'var(--b)'},
+  {big:stadiums,lbl:'estadios',tiny:'River, Vélez, Huracán y Malvinas Argentinas. Rock grande.',c:'var(--d)'},
+  {big:SHOWS.filter(s=>s.venue.startsWith('Movistar')).length,lbl:'leyendas en el Movistar Arena',tiny:'Serú Girán, Soda Stereo y Def Leppard. Nivel museo del rock.',c:'var(--b)'},
+];
+document.getElementById('statsGrid').innerHTML=stats.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
+
+const v25=new Set(SHOWS25.map(s=>s.venue.split(' · ')[0]));
+const stats25=[
+  {big:SHOWS25.length,lbl:'conciertos',tiny:'De abril a diciembre de 2025.',c:'var(--c)'},
+  {big:v25.size,lbl:'lugares distintos',tiny:'De River y Ferro a Uniclub y Beatflow.',c:'var(--a)'},
+  {big:SHOWS25.filter(s=>s.d.startsWith('2025-12')).length,lbl:'shows en diciembre',tiny:'FRO! en Niceto, Trueno en Ferro y Duki en el Movistar, en diez días. Diciembre a full.',c:'var(--b)'},
+  {big:new Set(SHOWS25.filter(s=>/Estadio/.test(s.venue)).map(s=>s.venue.split(' · ')[0])).size,lbl:'estadios',tiny:'River, Obras y Ferro.',c:'var(--d)'},
+];
+document.getElementById('statsGrid25').innerHTML=stats25.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
+
+// months bars
+const counts=Array(12).fill(0); SHOWS.forEach(s=>counts[parse(s.d).getMonth()]++);
+const max=Math.max(...counts);
+document.getElementById('months').innerHTML=counts.map((c,i)=>`<div class="m"><span class="ct">${c||''}</span><div class="bar ${c?'':'zero'}" data-h="${c?Math.max(10,c/max*100):3}"></div><span class="mn">${MES3[i]}</span></div>`).join('');
+
+// podium
+const tally={};
+const norm=a=>/cero\*?$|^cero/i.test(a.trim())?'Cero*':/doly/i.test(a)?'Doly Flackko':/^lolo/i.test(a.trim())?'LOLO':/cl[uú]ster/i.test(a)?'Clúster':/emirsito/i.test(a)?'Emirsito':/^fro!?$|frozouda/i.test(a.trim())?'FRO!':null;
+SHOWS.forEach(s=>{ const ks=new Set((s.also||s.artist.split(/,|&| x /i)).map(norm).filter(Boolean)); ks.forEach(k=>(tally[k]=tally[k]||[]).push(s)); });
+const pods=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
+const podCols=['var(--b)','var(--a)','var(--c)','var(--d)','#ff8a3d','#7fe7ff'];
+document.getElementById('podium').innerHTML=pods.map(([k,list],i)=>`<div class="pod" style="border-color:${podCols[i]}55">
+  <span class="rank">#${i+1}</span><h5 style="color:${podCols[i]}">${k}</h5><div class="times">${list.length} veces</div>
+  <ul>${list.map(s=>{const d=parse(s.d);return `<li>${s.approx?MES[d.getMonth()]:d.getDate()+' '+MES3[d.getMonth()]} · ${s.venue.split(' · ')[0]}</li>`}).join('')}</ul></div>`).join('');
+
+// counters + reveal
+function countUp(el,to,ms=1400){const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+countUp(document.getElementById('heroNum'),SHOWS.length,1800);
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; const el=e.target;
+  if(el.classList.contains('card')) el.classList.add('in');
+  if(el.dataset.to) countUp(el,+el.dataset.to);
+  if(el.id==='months') el.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h+'%');
+  io.unobserve(el);
+}),{threshold:.15});
+document.querySelectorAll('.card,[data-to],#months').forEach(el=>io.observe(el));
+
+// lightbox
+const lb=document.getElementById('lb'), lbCard=document.getElementById('lbCard');
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=(c.dataset.k==='25'?SHOWS25:SHOWS)[+c.dataset.i];
+  lbCard.innerHTML=media(s,true)+bodyHTML(s); lb.classList.add('open');});
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
