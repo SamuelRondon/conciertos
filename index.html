@@ -184,7 +184,7 @@
 <div class="year-sep" id="y2024">
   <span class="kicker">y más atrás todavía…</span>
   <div class="yy" style="-webkit-text-stroke-color:var(--b)">2024</div>
-  <p>Menos shows, pero pesados: WOS en el estadio de Racing, Dillom, Travis Scott y Fito Páez cerrando el año en el Movistar Arena.</p>
+  <p>Menos shows, pero pesados: WOS en el estadio de Racing, Dillom dos veces (Luna Park y Movistar), Travis Scott y Fito Páez cerrando el año.</p>
 </div>
 
 <section id="stats24">
@@ -202,7 +202,7 @@
 
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
-  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
 <nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a></nav>
@@ -350,9 +350,13 @@ const SHOWS24 = [
     pal:['#ff3d6e','#0a2a5a'], meme:'WOS llenando el Cilindro.',
     desc:'WOS en el estadio de Racing, en Avellaneda, sábado 20 de abril a las 20 hs. Campo con acceso a popular, preventa 1. El primero de tus tres WOS: después vinieron Obras en 2025 e Ituzaingó en 2026.',
     chips:['Ticketek','Campo · preventa 1'], hot:true },
+  { d:'2024-06-20', artist:'Dillom', sub:'Por Cesárea', venue:'Luna Park · San Nicolás', art:'dillom.jpg', place:'lunapark.jpg',
+    pal:['#ff3d6e','#2a0010'], meme:'Dillom en el Luna Park. Por Cesárea en vivo.',
+    desc:'Dillom presentando Por Cesárea en el Luna Park, jueves 20 de junio, feriado del Día de la Bandera. Era la segunda función, la que agregaron porque la primera se agotó en minutos. Tu primer Dillom: después vinieron el Movistar en agosto y el Malvinas Argentinas en 2026.',
+    chips:['Luna Park','Entrada comprada por fuera'], hot:true },
   { d:'2024-08-25', artist:'Dillom', sub:'', venue:'Movistar Arena · Villa Crespo', art:'dillom.jpg', place:'movistar.jpg',
-    pal:['#ff3d6e','#000'], meme:'Dillom en el Movistar. El primero de dos.',
-    desc:'Dillom en el Movistar Arena, domingo 25 de agosto a las 21 hs. Dos años después lo volviste a ver presentando La Nueva Violencia.',
+    pal:['#ff3d6e','#000'], meme:'Dillom otra vez, ahora en el Movistar.',
+    desc:'Dillom en el Movistar Arena, domingo 25 de agosto a las 21 hs, dos meses después del Luna Park. Dos años más tarde lo volviste a ver presentando La Nueva Violencia.',
     chips:['Movistar Arena'] },
   { d:'2024-09-09', artist:'Travis Scott', sub:'', venue:'Movistar Arena · Villa Crespo', art:'travis.jpg', place:'movistar.jpg',
     pal:['#c98a3d','#1a0f00'], meme:'Travis Scott un lunes. It’s lit.',
@@ -433,6 +437,7 @@ document.getElementById('statsGrid25').innerHTML=stats25.map(s=>`<div class="sta
 
 const stats24=[
   {big:SHOWS24.length,lbl:'conciertos',tiny:'Pocos, pero todos grandes.',c:'var(--b)'},
+  {big:2,lbl:'veces Dillom',tiny:'Luna Park en junio y Movistar en agosto.',c:'var(--d)'},
   {big:SHOWS24.filter(s=>s.venue.startsWith('Movistar')).length,lbl:'en el Movistar Arena',tiny:'Dillom, Travis Scott y Fito Páez.',c:'var(--a)'},
   {big:1,lbl:'estadio',tiny:'WOS en el Cilindro de Racing.',c:'var(--c)'},
 ];
