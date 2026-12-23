@@ -69,7 +69,7 @@
   .media.duo{grid-template-columns:1.4fr 1fr;gap:3px;background:#000}
   .media.n3{grid-template-columns:1fr 1fr 1fr;gap:3px;background:#000}
   .media.n2{grid-template-columns:1fr 1fr;gap:3px;background:#000}
-  .media.n4{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;gap:3px;background:#000}
+  .media.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000}
   .year-sep{text-align:center;padding:7rem 1.5rem 1rem;position:relative}
   .year-sep .yy{font-family:Anton;font-size:clamp(6rem,22vw,16rem);line-height:.8;-webkit-text-stroke:2px var(--c);color:transparent;opacity:.9}
   .year-sep p{color:var(--dim);max-width:620px;margin:1rem auto 0;line-height:1.6}
@@ -198,14 +198,31 @@
   <div id="tl24"></div>
 </section>
 
+<div class="year-sep" id="y2023">
+  <span class="kicker">y la máquina del tiempo sigue…</span>
+  <div class="yy" style="-webkit-text-stroke-color:var(--c)">2023</div>
+  <p>El año de las leyendas: Mötley Crüe con Def Leppard, Scorpions y Deep Purple en el mismo día, Roger Waters en River y Fito en La Plata. Y en el medio, Lollapalooza, Mora, The Weeknd y WOS.</p>
+</div>
+
+<section id="stats23">
+  <h2 class="sec-title">2023 en números</h2>
+  <div class="stats" id="statsGrid23"></div>
+</section>
+
+<section id="timeline23">
+  <h2 class="sec-title">Show por show · 2023</h2>
+  <p class="sec-sub">Tocá cualquier tarjeta para verla en grande.</p>
+  <div id="tl23"></div>
+</section>
+
 
 
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
-  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
-<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a></nav>
+<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a><a href="#y2023">2023 ↓</a></nav>
 
 <div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
 
@@ -352,7 +369,7 @@ SHOWS25.sort((a,b)=>a.d.localeCompare(b.d));
 const SHOWS24 = [
   { d:'2024-04-20', artist:'WOS', sub:'', venue:'Estadio Presidente Perón · Racing', art:'wos.jpg', place:'racing.jpg',
     pal:['#ff3d6e','#0a2a5a'], meme:'WOS llenando el Cilindro.',
-    desc:'WOS en el estadio de Racing, en Avellaneda, sábado 20 de abril a las 20 hs. Campo con acceso a popular, preventa 1. El primero de tus tres WOS: después vinieron Obras en 2025 e Ituzaingó en 2026.',
+    desc:'WOS en el estadio de Racing, en Avellaneda, sábado 20 de abril a las 20 hs. Campo con acceso a popular, preventa 1. Tu segundo WOS, después de Quilmes en 2023: más tarde vinieron Obras en 2025 e Ituzaingó en 2026.',
     chips:['Ticketek','Campo · preventa 1'], hot:true },
   { d:'2024-06-20', artist:'Dillom', sub:'Por Cesárea', venue:'Luna Park · San Nicolás', art:'dillom.jpg', place:'lunapark.jpg',
     pal:['#ff3d6e','#2a0010'], meme:'Dillom en el Luna Park. Por Cesárea en vivo.',
@@ -368,10 +385,45 @@ const SHOWS24 = [
     chips:['Movistar Arena'], hot:true },
   { d:'2024-12-12', artist:'Fito Páez', sub:'', venue:'Movistar Arena · Villa Crespo', art:'fito.jpg', place:'movistar.jpg',
     pal:['#ffcc33','#2a1000'], meme:'Fito Páez cerrando el año. Rock nacional puro.',
-    desc:'Fito Páez en el Movistar Arena, jueves 12 de diciembre a las 21 hs. Así cerraste el 2024.',
+    desc:'Fito Páez en el Movistar Arena, jueves 12 de diciembre a las 21 hs. Segundo diciembre seguido con Fito, después de La Plata. Así cerraste el 2024.',
     chips:['Movistar Arena'], hot:true },
 ];
 SHOWS24.sort((a,b)=>a.d.localeCompare(b.d));
+const SHOWS23 = [
+  { d:'2023-03-09', artist:'Mötley Crüe + Def Leppard', sub:'The World Tour · con Rata Blanca de apertura', venue:'Parque Sarmiento · Saavedra', art:['motley.jpg','defleppard.jpg'], caps:['Mötley Crüe','Def Leppard'], place:'parquesarmiento.jpg',
+    pal:['#ff3d6e','#101040'], meme:'Mötley Crüe y Def Leppard la misma noche. Los 80 en persona.',
+    desc:'Dos gigantes en una sola entrada: jueves 9 de marzo en el Parque Sarmiento, general de pie. Abrió Rata Blanca, siguió Def Leppard y cerró Mötley Crüe. A Def Leppard lo volviste a ver en 2026, en el Movistar Arena.',
+    chips:['entradaUno','General de pie'], hot:true },
+  { d:'2023-03-18', artist:'Lollapalooza 2023', sub:'Día 2 · Twenty One Pilots, Tame Impala y más', venue:'Hipódromo de San Isidro', art:['twentyonepilots.jpg','tameimpala.jpg'], caps:['Twenty One Pilots','Tame Impala'], place:'hipodromo.jpg',
+    pal:['#38e0c2','#8b6cff'], meme:'Se bajó Blink. Vinieron Twenty One Pilots y la rompieron.',
+    desc:'Sábado 18 de marzo, el segundo día del Lolla. Tame Impala hipnotizando a todos con láseres y Twenty One Pilots cerrando la noche: entraron a último momento en lugar de Blink-182 y terminaron con todo el Hipódromo cantando Muchachos.',
+    chips:['Festival · cuenta como 1 show','Sábado 18'], hot:true },
+  { d:'2023-04-28', artist:'Masters of Rock', sub:'Scorpions, Deep Purple, Kiss, Helloween y Avantasia', venue:'Parque de la Ciudad · Villa Soldati', art:['scorpions.jpg','deeppurple.jpg','kiss.jpg'], caps:['Scorpions','Deep Purple','Kiss'], place:'parqueciudad.jpg',
+    pal:['#ffcc33','#7a1500'], meme:'Scorpions y Deep Purple el mismo día. Clase magistral.',
+    desc:'Viernes 28 de abril en el Parque de la Ciudad: un festival entero de leyendas en un solo escenario. Scorpions, Deep Purple, Helloween y Avantasia, con Kiss cerrando en su gira de despedida.',
+    chips:['Festival · cuenta como 1 show','Leyendas'], hot:true },
+  { d:'2023-10-01', artist:'Mora', sub:'Estela Tour', venue:'Movistar Arena · Villa Crespo', art:'mora.jpg', place:'movistar.jpg',
+    pal:['#8b6cff','#2a0030'], meme:'Mora en su primer Movistar Arena. Y vos ahí.',
+    desc:'Mora en el Movistar Arena, domingo 1 de octubre, con el Estela Tour. Fue su primer Movistar en Argentina, con entradas agotadas.',
+    chips:['Movistar Arena','Agotado'] },
+  { d:'2023-10-19', artist:'The Weeknd', sub:'', venue:'Estadio Monumental · River Plate', art:'weeknd.jpg', place:'river.jpg',
+    pal:['#ff2a2a','#1a0000'], meme:'The Weeknd en River. Luces que encandilan.',
+    desc:'The Weeknd en River, jueves 19 de octubre, la segunda de sus dos noches en Buenos Aires. Campo trasero, entrada comprada apenas ocho días antes.',
+    chips:['All Access · DF Entertainment','Campo trasero · $20.000'], hot:true },
+  { d:'2023-11-04', artist:'WOS', sub:'Despedida de Oscuro Éxtasis', venue:'Estadio Centenario · Quilmes', art:'wos.jpg', place:'quilmes.jpg',
+    pal:['#ff3d6e','#111'], meme:'Tu primer WOS. Con remera de Oscuro Éxtasis y todo.',
+    desc:'WOS en el playón del Estadio Centenario de Quilmes, sábado 4 de noviembre a las 20 hs, campo de pie, en la despedida de Oscuro Éxtasis. Dos semanas antes te habías comprado la remera del disco. El primero de cuatro: después vinieron Racing, Obras e Ituzaingó.',
+    chips:['Ticketek','Campo de pie · $14.000'] },
+  { d:'2023-11-21', artist:'Roger Waters', sub:'This Is Not a Drill', venue:'Estadio Monumental · River Plate', art:'rogerwaters.jpg', place:'river.jpg',
+    pal:['#ff3d6e','#0a0a20'], meme:'Medio Pink Floyd en River. Se cayó el muro.',
+    desc:'Roger Waters en River, martes 21 de noviembre, en su gira de despedida y desde el campo delantero. Clásicos de Pink Floyd, pantallas gigantes y mucha política.',
+    chips:['All Access · DF Entertainment','Campo delantero'], hot:true },
+  { d:'2023-12-16', artist:'Fito Páez', sub:'30 años de El amor después del amor', venue:'Estadio UNO · La Plata', art:'fito.jpg', place:'estadiouno.jpg',
+    pal:['#ffcc33','#2a1000'], meme:'Fito en La Plata. El amor después del amor, completo.',
+    desc:'Fito Páez en el Estadio UNO de La Plata, sábado 16 de diciembre a las 21 hs, en el cierre de la gira por los 30 años de El amor después del amor. Así terminó tu 2023, y casi un año después lo volviste a ver en el Movistar Arena.',
+    chips:['LivePass'], hot:true },
+];
+SHOWS23.sort((a,b)=>a.d.localeCompare(b.d));
 SHOWS.sort((a,b)=>a.d.localeCompare(b.d));
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -415,7 +467,7 @@ function renderTL(el,list,key){
   });
 }
 const tl=document.getElementById('tl'), tl25=document.getElementById('tl25');
-renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24');
+renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24'); renderTL(document.getElementById('tl23'),SHOWS23,'23');
 
 // stats
 const venues=new Set(SHOWS.map(s=>s.venue.split(' · ')[0]));
@@ -447,6 +499,14 @@ const stats24=[
 ];
 document.getElementById('statsGrid24').innerHTML=stats24.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
 
+const stats23=[
+  {big:SHOWS23.length,lbl:'conciertos',tiny:'De marzo a diciembre de 2023.',c:'var(--c)'},
+  {big:7,lbl:'leyendas del rock',tiny:'Mötley Crüe, Def Leppard, Scorpions, Deep Purple, Kiss, Roger Waters y Fito Páez.',c:'var(--b)'},
+  {big:SHOWS23.filter(s=>s.venue.includes('River')).length,lbl:'veces en River',tiny:'The Weeknd y Roger Waters, con un mes de diferencia.',c:'var(--a)'},
+  {big:SHOWS23.filter(s=>s.chips.some(c=>c.startsWith('Festival'))).length,lbl:'festivales',tiny:'Lollapalooza y Masters of Rock.',c:'var(--d)'},
+];
+document.getElementById('statsGrid23').innerHTML=stats23.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
+
 // months bars
 const counts=Array(12).fill(0); SHOWS.forEach(s=>counts[parse(s.d).getMonth()]++);
 const max=Math.max(...counts);
@@ -476,7 +536,7 @@ document.querySelectorAll('.card,[data-to],#months').forEach(el=>io.observe(el))
 
 // lightbox
 const lb=document.getElementById('lb'), lbCard=document.getElementById('lbCard');
-document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24}[c.dataset.k]||SHOWS)[+c.dataset.i];
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24,'23':SHOWS23}[c.dataset.k]||SHOWS)[+c.dataset.i];
   lbCard.innerHTML=media(s,true)+bodyHTML(s); lb.classList.add('open');});
 const close=()=>lb.classList.remove('open');
 document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb)close()});
