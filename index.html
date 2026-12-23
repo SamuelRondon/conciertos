@@ -136,6 +136,7 @@
   .yb b{font-family:Anton;font-weight:400;font-size:1.8rem}
   .yb span{display:block;min-width:3.4rem;border-radius:12px;padding:.55rem .9rem;font-family:Anton;font-size:1.4rem;color:#0b0a10;text-align:right}
   @media (max-width:640px){ .jump{gap:.25rem;right:.5rem} .jump a{padding:.45rem .45rem;font-size:.7rem} .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
+@media(max-width:560px){.jump{left:8px!important;right:8px!important;transform:none!important;justify-content:space-between;gap:3px!important}.jump a{padding:7px 4px!important;font-size:.68rem!important}}
 </style>
 </head>
 <body>
@@ -237,10 +238,20 @@
   <div id="tl22"></div>
 </section>
 
+<div class="year-sep" id="y2021">
+  <span class="kicker">un año antes, en un teatro…</span>
+  <div class="yy" style="-webkit-text-stroke-color:var(--c)">2021</div>
+  <p>Una sola noche, y con un muro de por medio: The Wall en el Teatro Sucre.</p>
+</div>
+
+<section id="timeline21">
+  <div id="tl21"></div>
+</section>
+
 <div class="year-sep" id="y2017">
   <span class="kicker">y el comienzo de todo…</span>
   <div class="yy" style="-webkit-text-stroke-color:var(--b)">2017</div>
-  <p>Cinco años antes, el primero de la lista: Franco de Vita en el Rumiñahui.</p>
+  <p>Cuatro años antes, el primero de la lista: Franco de Vita en el Rumiñahui.</p>
 </div>
 
 <section id="timeline17">
@@ -270,10 +281,10 @@
 
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
-  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2; Franco de Vita por Alegria Producciones; Anuel AA 2022 por Tony Dandrades; Extreme 2015 por SebastyneNet; Rata Blanca 2008 por Jorge Mejía Peralta; Parque Bicentenario de Quito por Tedder; Tecnópolis 2013 por Nico.padi97; Coliseo Rumiñahui por ThrashEcuador). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2; Franco de Vita por Alegria Producciones; Anuel AA 2022 por Tony Dandrades; Extreme 2015 por SebastyneNet; Rata Blanca 2008 por Jorge Mejía Peralta; Parque Bicentenario de Quito por Tedder; Tecnópolis 2013 por Nico.padi97; Coliseo Rumiñahui por ThrashEcuador; Teatro Nacional Sucre por Ymblanter). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
-<nav class="jump"><a href="#top">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2017">2017</a><a href="#total">Total</a></nav>
+<nav class="jump"><a href="#top">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2017">2017</a><a href="#total">Total</a></nav>
 
 <div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
 
@@ -485,6 +496,12 @@ const SHOWS22 = [
     desc:'Anuel AA gratis en el Parque Bicentenario de Quito, martes 6 de diciembre. Tenía que tocar el lunes 5, pero una falla en el avión no lo dejó llegar y el show pasó al día siguiente.',
     chips:['Quito, Ecuador','Gratis'], hot:true },
 ];
+const SHOWS21 = [
+  { d:'2021-10-21', artist:'Anima Inside', sub:'Behind The Wall · The Wall de Pink Floyd', venue:'Teatro Nacional Sucre · Quito', art:'animainside.jpg', place:'teatrosucre.jpg',
+    pal:['#e8505b','#14141c'], meme:'All in all, otra entrada más en el muro.',
+    desc:'La banda ecuatoriana Anima Inside con Behind The Wall, su homenaje a The Wall de Pink Floyd, en el Teatro Nacional Sucre de Quito, jueves 21 de octubre de 2021. Dos años después, el que hizo el muro: Roger Waters en River.',
+    chips:['Quito, Ecuador','Homenaje a Pink Floyd'], hot:true },
+];
 const SHOWS17 = [
   { d:'2017-05-13', artist:'Franco de Vita', sub:'Libre Tour', venue:'Coliseo General Rumiñahui · Quito', art:'francodevita.jpg', place:'ruminahui.jpg',
     pal:['#ffcc33','#1a0f00'], meme:'Donde empezó todo. No basta con un solo concierto.',
@@ -535,7 +552,7 @@ function renderTL(el,list,key){
   });
 }
 const tl=document.getElementById('tl'), tl25=document.getElementById('tl25');
-renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24'); renderTL(document.getElementById('tl23'),SHOWS23,'23'); renderTL(document.getElementById('tl22'),SHOWS22,'22'); renderTL(document.getElementById('tl17'),SHOWS17,'17');
+renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24'); renderTL(document.getElementById('tl23'),SHOWS23,'23'); renderTL(document.getElementById('tl22'),SHOWS22,'22'); renderTL(document.getElementById('tl21'),SHOWS21,'21'); renderTL(document.getElementById('tl17'),SHOWS17,'17');
 
 // stats
 const venues=new Set(SHOWS.map(s=>s.venue.split(' · ')[0]));
@@ -591,7 +608,7 @@ document.getElementById('podium').innerHTML=pods.map(([k,list],i)=>`<div class="
   <ul>${list.map(s=>{const d=parse(s.d);return `<li>${s.approx?MES[d.getMonth()]:d.getDate()+' '+MES3[d.getMonth()]} · ${s.venue.split(' · ')[0]}</li>`}).join('')}</ul></div>`).join('');
 
 // gran total
-const YEARS=[['2026',SHOWS,'#top','var(--a)'],['2025',SHOWS25,'#y2025','var(--c)'],['2024',SHOWS24,'#y2024','var(--b)'],['2023',SHOWS23,'#y2023','var(--d)'],['2022',SHOWS22,'#y2022','#ff8a3d'],['2017',SHOWS17,'#y2017','#7fe7ff']];
+const YEARS=[['2026',SHOWS,'#top','var(--a)'],['2025',SHOWS25,'#y2025','var(--c)'],['2024',SHOWS24,'#y2024','var(--b)'],['2023',SHOWS23,'#y2023','var(--d)'],['2022',SHOWS22,'#y2022','#ff8a3d'],['2021',SHOWS21,'#y2021','#e8505b'],['2017',SHOWS17,'#y2017','#7fe7ff']];
 const ALL=YEARS.flatMap(y=>y[1]).sort((a,b)=>a.d.localeCompare(b.d));
 const lugar=s=>s.venue.split(' · ')[0];
 const cuenta=f=>ALL.filter(f).length;
@@ -628,7 +645,7 @@ document.querySelectorAll('.card,[data-to],#months').forEach(el=>io.observe(el))
 
 // lightbox
 const lb=document.getElementById('lb'), lbCard=document.getElementById('lbCard');
-document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24,'23':SHOWS23,'22':SHOWS22,'17':SHOWS17}[c.dataset.k]||SHOWS)[+c.dataset.i];
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24,'23':SHOWS23,'22':SHOWS22,'21':SHOWS21,'17':SHOWS17}[c.dataset.k]||SHOWS)[+c.dataset.i];
   lbCard.innerHTML=media(s,true)+bodyHTML(s); lb.classList.add('open');});
 const close=()=>lb.classList.remove('open');
 document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb)close()});
