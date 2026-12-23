@@ -125,7 +125,13 @@
   .lb-card .body{padding:1.6rem 1.8rem 1.8rem}
   .lb-card .body h4{font-size:2.4rem}
   .lb-close{position:absolute;top:1rem;right:1.2rem;font-size:2rem;background:none;border:0;color:#fff;cursor:pointer}
-  @media (max-width:640px){ .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
+  .total-num{display:inline-block;padding:0 .04em;font-family:Anton,Impact,sans-serif;font-size:clamp(9rem,34vw,24rem);line-height:.85;background:linear-gradient(100deg,var(--a),var(--b) 35%,var(--c) 70%,var(--d));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .total-lbl{font-family:'Permanent Marker';font-size:clamp(1.4rem,4vw,2.4rem);margin-top:1rem}
+  .yb{display:grid;gap:.8rem;margin-bottom:4rem}
+  .yb a{display:grid;grid-template-columns:4.5rem 1fr;align-items:center;gap:1rem;text-decoration:none;color:var(--ink)}
+  .yb b{font-family:Anton;font-weight:400;font-size:1.8rem}
+  .yb span{display:block;min-width:3.4rem;border-radius:12px;padding:.55rem .9rem;font-family:Anton;font-size:1.4rem;color:#0b0a10;text-align:right}
+  @media (max-width:640px){ .jump{gap:.25rem;right:.5rem} .jump a{padding:.45rem .55rem;font-size:.75rem} .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -217,12 +223,33 @@
 
 
 
+<div class="year-sep" id="total">
+  <span class="kicker">y si sumamos todo…</span>
+  <div class="total-num" id="totalNum" data-to="0">0</div>
+  <div class="total-lbl">conciertos en cuatro años</div>
+  <p id="totalTxt"></p>
+</div>
+
+<section id="totales">
+  <h2 class="sec-title">Año por año</h2>
+  <p class="sec-sub">Tocá un año para volver a verlo.</p>
+  <div class="yb" id="yearBars"></div>
+  <h2 class="sec-title">El total en números</h2>
+  <div class="stats" id="statsTotal"></div>
+</section>
+
+<section>
+  <h2 class="sec-title">Tu podio de todos los tiempos</h2>
+  <p class="sec-sub">Los que viste tres veces o más entre 2023 y 2026.</p>
+  <div class="podium" id="podiumTotal"></div>
+</section>
+
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
   <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
-<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a><a href="#y2023">2023 ↓</a></nav>
+<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a><a href="#y2023">2023 ↓</a><a href="#total">Total ↓</a></nav>
 
 <div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
 
@@ -521,6 +548,29 @@ const podCols=['var(--b)','var(--a)','var(--c)','var(--d)','#ff8a3d','#7fe7ff'];
 document.getElementById('podium').innerHTML=pods.map(([k,list],i)=>`<div class="pod" style="border-color:${podCols[i]}55">
   <span class="rank">#${i+1}</span><h5 style="color:${podCols[i]}">${k}</h5><div class="times">${list.length} veces</div>
   <ul>${list.map(s=>{const d=parse(s.d);return `<li>${s.approx?MES[d.getMonth()]:d.getDate()+' '+MES3[d.getMonth()]} · ${s.venue.split(' · ')[0]}</li>`}).join('')}</ul></div>`).join('');
+
+// gran total
+const YEARS=[['2026',SHOWS,'#top','var(--a)'],['2025',SHOWS25,'#y2025','var(--c)'],['2024',SHOWS24,'#y2024','var(--b)'],['2023',SHOWS23,'#y2023','var(--d)']];
+const ALL=YEARS.flatMap(y=>y[1]).sort((a,b)=>a.d.localeCompare(b.d));
+const lugar=s=>s.venue.split(' · ')[0];
+const cuenta=f=>ALL.filter(f).length;
+document.getElementById('totalNum').dataset.to=ALL.length;
+document.getElementById('totalTxt').textContent='Del primero, '+ALL[0].artist+' en marzo de 2023, al último, '+ALL.at(-1).artist+' en diciembre de 2026.';
+const maxY=Math.max(...YEARS.map(y=>y[1].length));
+document.getElementById('yearBars').innerHTML=YEARS.map(([y,l,h,c])=>`<a href="${h}"><b>${y}</b><span style="width:${l.length/maxY*100}%;background:${c}">${l.length}</span></a>`).join('');
+const statsT=[
+  {big:new Set(ALL.map(lugar)).size,lbl:'lugares distintos',tiny:'De River y Vélez a Uniclub y Beatflow.',c:'var(--c)'},
+  {big:cuenta(s=>lugar(s)==='Movistar Arena'),lbl:'veces en el Movistar Arena',tiny:'Tu segunda casa: el lugar que más pisaste.',c:'var(--a)'},
+  {big:cuenta(s=>lugar(s)==='Estadio Monumental'),lbl:'veces en River',tiny:'The Weeknd, Roger Waters, Kendrick Lamar, Bad Bunny y AC/DC.',c:'var(--b)'},
+  {big:cuenta(s=>/festival/i.test(s.sub+s.chips.join())),lbl:'festivales',tiny:'Lollapalooza, Masters of Rock, Quilmes Rock y Bajo Zero.',c:'var(--d)'},
+];
+document.getElementById('statsTotal').innerHTML=statsT.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
+const tallyT={};
+ALL.forEach(s=>new Set((s.also||s.artist.split(/,|&|\+| x /i)).map(a=>norm(a)||a.trim())).forEach(k=>(tallyT[k]=tallyT[k]||[]).push(s)));
+const podsT=Object.entries(tallyT).filter(e=>e[1].length>=3).sort((a,b)=>b[1].length-a[1].length);
+document.getElementById('podiumTotal').innerHTML=podsT.map(([k,l],i)=>`<div class="pod" style="border-color:${podCols[i]}55">
+  <span class="rank">#${1+podsT.filter(e=>e[1].length>l.length).length}</span><h5 style="color:${podCols[i]}">${k}</h5><div class="times">${l.length} veces</div>
+  <ul>${l.map(s=>{const d=parse(s.d);return `<li>${MES3[d.getMonth()]} ${d.getFullYear()} · ${lugar(s)}</li>`}).join('')}</ul></div>`).join('');
 
 // counters + reveal
 function countUp(el,to,ms=1400){const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
