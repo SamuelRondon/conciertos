@@ -95,6 +95,10 @@
   .desc{color:#cfcbd8;font-size:.94rem;line-height:1.55}
   .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
   .chip{font-size:.72rem;border:1px solid #ffffff2a;border-radius:999px;padding:.25rem .65rem;color:#ddd}
+  .tel{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;border-top:1px dashed #ffffff26;padding-top:.7rem;margin-top:.2rem}
+  .tel small{color:var(--dim);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .tel span{display:flex;align-items:center;gap:.5rem;font-size:.86rem;font-weight:700}
+  .tel i{width:38px;height:38px;border-radius:50%;background:center 25%/cover;border:1px solid #ffffff40}
   .chip.warn{border-color:#ffcc3388;color:var(--b)}
   .chip.hot{border-color:#ff3d6e88;color:var(--a)}
 
@@ -131,7 +135,7 @@
   .yb a{display:grid;grid-template-columns:4.5rem 1fr;align-items:center;gap:1rem;text-decoration:none;color:var(--ink)}
   .yb b{font-family:Anton;font-weight:400;font-size:1.8rem}
   .yb span{display:block;min-width:3.4rem;border-radius:12px;padding:.55rem .9rem;font-family:Anton;font-size:1.4rem;color:#0b0a10;text-align:right}
-  @media (max-width:640px){ .jump{gap:.25rem;right:.5rem} .jump a{padding:.45rem .55rem;font-size:.75rem} .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
+  @media (max-width:640px){ .jump{gap:.25rem;right:.5rem} .jump a{padding:.45rem .45rem;font-size:.7rem} .months{height:160px} .m .mn{font-size:.55rem} .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -207,7 +211,7 @@
 <div class="year-sep" id="y2023">
   <span class="kicker">y la máquina del tiempo sigue…</span>
   <div class="yy" style="-webkit-text-stroke-color:var(--c)">2023</div>
-  <p>El año de las leyendas: Mötley Crüe con Def Leppard, Scorpions y Deep Purple en el mismo día, Roger Waters en River y Fito en La Plata. Y en el medio, Lollapalooza, Mora, The Weeknd y WOS.</p>
+  <p>El año de las leyendas: Mötley Crüe con Def Leppard, Scorpions y Deep Purple en el mismo día, Roger Waters en River y Fito en La Plata. Y en el medio, Lollapalooza, Trueno gratis en Tecnópolis, Mora, The Weeknd y WOS.</p>
 </div>
 
 <section id="stats23">
@@ -223,10 +227,30 @@
 
 
 
+<div class="year-sep" id="y2022">
+  <span class="kicker">antes de Buenos Aires, Quito…</span>
+  <div class="yy" style="-webkit-text-stroke-color:var(--a)">2022</div>
+  <p>Un solo show, pero con historia: Anuel cerrando las Fiestas de Quito un día más tarde de lo previsto.</p>
+</div>
+
+<section id="timeline22">
+  <div id="tl22"></div>
+</section>
+
+<div class="year-sep" id="y2017">
+  <span class="kicker">y el comienzo de todo…</span>
+  <div class="yy" style="-webkit-text-stroke-color:var(--b)">2017</div>
+  <p>Cinco años antes, el primero de la lista: Franco de Vita en el Rumiñahui.</p>
+</div>
+
+<section id="timeline17">
+  <div id="tl17"></div>
+</section>
+
 <div class="year-sep" id="total">
   <span class="kicker">y si sumamos todo…</span>
   <div class="total-num" id="totalNum" data-to="0">0</div>
-  <div class="total-lbl">conciertos en cuatro años</div>
+  <div class="total-lbl">conciertos entre 2017 y 2026</div>
   <p id="totalTxt"></p>
 </div>
 
@@ -240,16 +264,16 @@
 
 <section>
   <h2 class="sec-title">Tu podio de todos los tiempos</h2>
-  <p class="sec-sub">Los que viste tres veces o más entre 2023 y 2026.</p>
+  <p class="sec-sub">Los que viste tres veces o más entre 2017 y 2026, sin contar las veces que abrieron para otro.</p>
   <div class="podium" id="podiumTotal"></div>
 </section>
 
 <footer>
   Hecho para mí mismo · diciembre 2026 · datos sacados de mis correos de compra
-  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
+  <div class="credits">Fotos: Wikimedia Commons (Bad Bunny 2019 por Glenn Francis; AC/DC en Tacoma 2009; Estadio Monumental; Airbag en el Luna Park; Estadio José Amalfitani 2024; Peatonal de Ituzaingó; collage de Iron Maiden; Palacio Ducó; Dillom en el Cosquín Rock 2025 por Juan Manuel Ramos; vista de San Miguel; Serú Girán 1978; Soda Stereo circa 1984; Def Leppard 2018; Movistar Arena junio de 2025 por BugWarp; Usina del Arte; Estadio Presidente Perón; Luna Park 2014; Mötley Crüe 2012 por Bjornsphoto; Parque Sarmiento por Fernando Martello; Twenty One Pilots por Nnunghi; Tame Impala 2019 por Raph_PH; Hipódromo de San Isidro por Baute2010; Scorpions 2016 por Ian Robert Laidlaw; Deep Purple 1971; Kiss 1976; Torre Espacial por Emiliano_T; Mora por Julian4203; The Weeknd por Brian Ziff; Roger Waters 2015 por digboston; Estadio de Quilmes por Guidote2; Estadio UNO por Germanramos2; Franco de Vita por Alegria Producciones; Anuel AA 2022 por Tony Dandrades; Extreme 2015 por SebastyneNet; Rata Blanca 2008 por Jorge Mejía Peralta; Parque Bicentenario de Quito por Tedder; Tecnópolis 2013 por Nico.padi97; Coliseo Rumiñahui por ThrashEcuador). Cada una con su licencia libre de Commons. Fotos de artistas del under: perfiles de Spotify. Los eventos sin foto llevan portada de diseño.</div>
 </footer>
 
-<nav class="jump"><a href="#top">2026 ↑</a><a href="#y2025">2025 ↓</a><a href="#y2024">2024 ↓</a><a href="#y2023">2023 ↓</a><a href="#total">Total ↓</a></nav>
+<nav class="jump"><a href="#top">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2017">2017</a><a href="#total">Total</a></nav>
 
 <div class="lb" id="lb"><button class="lb-close" id="lbClose" aria-label="Cerrar">×</button><div class="lb-card" id="lbCard"></div></div>
 
@@ -316,9 +340,9 @@ const SHOWS = [
     pal:['#c40000','#1a1a1a'], meme:'Up the Irons en Parque Patricios.',
     desc:'Iron Maiden en Huracán: puertas a las 16, show a las 21. Hubo varias compras en LivePass (febrero y junio), así que seguramente fuiste con banda.',
     chips:['LivePass','Varias compras'], hot:true },
-  { d:'2026-11-05', artist:'Def Leppard', sub:'', venue:'Movistar Arena · Villa Crespo', art:'defleppard.jpg', place:'movistar.jpg',
+  { d:'2026-11-05', artist:'Def Leppard', sub:'', tel:[{n:'Extreme',f:'extreme.jpg'}], venue:'Movistar Arena · Villa Crespo', art:'defleppard.jpg', place:'movistar.jpg',
     pal:['#ff3d6e','#101040'], meme:'Def Leppard un jueves. Pour some sugar on me.',
-    desc:'Def Leppard en el Movistar Arena, jueves 5 de noviembre. Entrada comprada en junio. Al otro día te esperaba LOLO.',
+    desc:'Def Leppard en el Movistar Arena, jueves 5 de noviembre, con Extreme abriendo la noche. Tu segunda vez con ellos, después del Parque Sarmiento en 2023. Entrada comprada en junio. Al otro día te esperaba LOLO.',
     chips:['Movistar Arena'], hot:true },
   { d:'2026-11-06', artist:'LOLO', sub:'', venue:'Teatro Vorterix · Colegiales', art:'lolo.jpg', place:null,
     pal:['#1b3cff','#38e0c2'], meme:'LOLO, segunda vuelta. Ahora en Vorterix.',
@@ -355,9 +379,9 @@ const SHOWS25 = [
     pal:['#38e0c2','#1b3cff'], meme:'Cosmic Kid en Vorterix. Viaje espacial.',
     desc:'Cosmic Kid en el Teatro Vorterix, sábado 30 de agosto a las 20 hs. Entrada comprada a fines de julio por All Access.',
     chips:['All Access · DF Entertainment'] },
-  { d:'2025-10-04', artist:'Kendrick Lamar', sub:'', venue:'Estadio Monumental · River Plate', art:'kendrick.jpg', place:'river.jpg',
+  { d:'2025-10-04', artist:'Kendrick Lamar', sub:'', tel:[{n:'CA7RIEL y Paco Amoroso',f:'ca7riel.jpg'}], venue:'Estadio Monumental · River Plate', art:'kendrick.jpg', place:'river.jpg',
     pal:['#ff2a2a','#000'], meme:'Kendrick en River. Not like us.',
-    desc:'Kendrick Lamar en River, sábado 4 de octubre a las 20 hs, campo general. El show grande del 2025.',
+    desc:'Kendrick Lamar en River, sábado 4 de octubre a las 20 hs, campo general. Abrieron CA7RIEL y Paco Amoroso. El show grande del 2025.',
     chips:['All Access · DF Entertainment','Campo general · $85.000'], hot:true },
   { d:'2025-10-25', artist:'El Terror del Under', sub:'', venue:'Beatflow BBB · Buenos Aires', art:'terror.jpg', caps:['el terror'], place:null,
     pal:['#c40000','#100010'], meme:'El Terror del Under. Halloween adelantado.',
@@ -381,11 +405,11 @@ const SHOWS25 = [
     chips:['Passline','Preventa 2 · $12.000'] },
   { d:'2025-12-11', artist:'Trueno', sub:'', venue:'Estadio Ferro Carril Oeste · Caballito', art:'trueno.jpg', place:null,
     pal:['#ffcc33','#001a40'], meme:'Trueno en Ferro. Atrevido.',
-    desc:'Trueno en el Estadio de Ferro, jueves 11 de diciembre, en el campo. Entrada comprada en agosto por Enigma.',
+    desc:'Trueno en el Estadio de Ferro, jueves 11 de diciembre, en el campo. Ya lo habías visto gratis en Tecnópolis en 2023. Entrada comprada en agosto por Enigma.',
     chips:['Enigma Tickets','Campo · $57.500'], hot:true },
-  { d:'2025-12-17', artist:'Duki', sub:'cierre del Ameri World Tour', venue:'Movistar Arena · Villa Crespo', art:'duki.jpg', place:'movistar.jpg',
+  { d:'2025-12-17', artist:'Duki', sub:'cierre del Ameri World Tour', tel:[{n:'Cero*',f:'cero.jpg'}], venue:'Movistar Arena · Villa Crespo', art:'duki.jpg', place:'movistar.jpg',
     pal:['#ff3d6e','#1a1a1a'], meme:'Duki cerrando la gira. Sheesh.',
-    desc:'Duki cerrando su gira 2025 en el Movistar Arena (tocó el 17 y el 18 de diciembre), entrada general, puertas a las 19 y show a las 21. Cuatro días antes de Dillom en Vélez.',
+    desc:'Duki cerrando su gira 2025 en el Movistar Arena (tocó el 17 y el 18 de diciembre), entrada general, puertas a las 19 y show a las 21, con Cero* de telonero. Cuatro días antes de Dillom en Vélez.',
     chips:['Movistar Arena'], hot:true },
   { d:'2025-12-21', artist:'Dillom', sub:'Cierre de la gira Por Cesárea', venue:'Estadio José Amalfitani · Vélez', art:'dillom.jpg', place:'velez.jpg',
     pal:['#ff3d6e','#2a0010'], meme:'Dillom llenando Vélez. Por Cesárea, capítulo final.',
@@ -417,7 +441,7 @@ const SHOWS24 = [
 ];
 SHOWS24.sort((a,b)=>a.d.localeCompare(b.d));
 const SHOWS23 = [
-  { d:'2023-03-09', artist:'Mötley Crüe + Def Leppard', sub:'The World Tour · con Rata Blanca de apertura', venue:'Parque Sarmiento · Saavedra', art:['motley.jpg','defleppard.jpg'], caps:['Mötley Crüe','Def Leppard'], place:'parquesarmiento.jpg',
+  { d:'2023-03-09', artist:'Mötley Crüe + Def Leppard', sub:'The World Tour', tel:[{n:'Rata Blanca',f:'ratablanca.jpg'}], venue:'Parque Sarmiento · Saavedra', art:['motley.jpg','defleppard.jpg'], caps:['Mötley Crüe','Def Leppard'], place:'parquesarmiento.jpg',
     pal:['#ff3d6e','#101040'], meme:'Mötley Crüe y Def Leppard la misma noche. Los 80 en persona.',
     desc:'Dos gigantes en una sola entrada: jueves 9 de marzo en el Parque Sarmiento, general de pie. Abrió Rata Blanca, siguió Def Leppard y cerró Mötley Crüe. A Def Leppard lo volviste a ver en 2026, en el Movistar Arena.',
     chips:['entradaUno','General de pie'], hot:true },
@@ -425,6 +449,10 @@ const SHOWS23 = [
     pal:['#38e0c2','#8b6cff'], meme:'Se bajó Blink. Vinieron Twenty One Pilots y la rompieron.',
     desc:'Sábado 18 de marzo, el segundo día del Lolla. Tame Impala hipnotizando a todos con láseres y Twenty One Pilots cerrando la noche: entraron a último momento en lugar de Blink-182 y terminaron con todo el Hipódromo cantando Muchachos.',
     chips:['Festival · cuenta como 1 show','Sábado 18'], hot:true },
+  { d:'2023-04-22', artist:'Trueno', sub:'Show gratis en la Feria IT Joven', venue:'Tecnópolis · Villa Martelli', art:'trueno.jpg', place:'tecnopolis.jpg',
+    pal:['#ffcc33','#001a40'], meme:'Trueno gratis. El mejor precio del año.',
+    desc:'Trueno en Tecnópolis, sábado 22 de abril, cerrando el cuarto día de la Feria IT Joven. Entrada gratuita con reserva: había que retirarla ese mismo día antes de las 15. Dos años después lo volviste a ver en Ferro.',
+    chips:['IT Joven','Gratis'], hot:true },
   { d:'2023-04-28', artist:'Masters of Rock', sub:'Scorpions, Deep Purple, Kiss, Helloween y Avantasia', venue:'Parque de la Ciudad · Villa Soldati', art:['scorpions.jpg','deeppurple.jpg','kiss.jpg'], caps:['Scorpions','Deep Purple','Kiss'], place:'parqueciudad.jpg',
     pal:['#ffcc33','#7a1500'], meme:'Scorpions y Deep Purple el mismo día. Clase magistral.',
     desc:'Viernes 28 de abril en el Parque de la Ciudad: un festival entero de leyendas en un solo escenario. Scorpions, Deep Purple, Helloween y Avantasia, con Kiss cerrando en su gira de despedida.',
@@ -451,6 +479,18 @@ const SHOWS23 = [
     chips:['LivePass'], hot:true },
 ];
 SHOWS23.sort((a,b)=>a.d.localeCompare(b.d));
+const SHOWS22 = [
+  { d:'2022-12-06', artist:'Anuel AA', sub:'Cierre de las Fiestas de Quito', venue:'Parque Bicentenario · Quito', art:'anuel.jpg', place:'bicentenario.jpg',
+    pal:['#38e0c2','#001a1a'], meme:'Se le rompió el avión. Al otro día, Anuel en Quito. Brrr.',
+    desc:'Anuel AA gratis en el Parque Bicentenario de Quito, martes 6 de diciembre. Tenía que tocar el lunes 5, pero una falla en el avión no lo dejó llegar y el show pasó al día siguiente.',
+    chips:['Quito, Ecuador','Gratis'], hot:true },
+];
+const SHOWS17 = [
+  { d:'2017-05-13', artist:'Franco de Vita', sub:'Libre Tour', venue:'Coliseo General Rumiñahui · Quito', art:'francodevita.jpg', place:'ruminahui.jpg',
+    pal:['#ffcc33','#1a0f00'], meme:'Donde empezó todo. No basta con un solo concierto.',
+    desc:'Franco de Vita en el Coliseo General Rumiñahui de Quito, sábado 13 de mayo de 2017, con el Libre Tour. El más antiguo de la lista: de acá en adelante no paraste.',
+    chips:['Quito, Ecuador','El primero de la lista'], hot:true },
+];
 SHOWS.sort((a,b)=>a.d.localeCompare(b.d));
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -476,9 +516,10 @@ function media(s, big){
 function bodyHTML(s){
   const dt=parse(s.d);
   const when = s.approx ? `${MES[dt.getMonth()]} ${dt.getFullYear()}` : `${DIA[dt.getDay()]} ${dt.getDate()} de ${MES[dt.getMonth()]}`;
+  const tel = s.tel ? `<div class="tel"><small>${s.tel.length>1?'Teloneros':'Telonero'}</small>${s.tel.map(t=>`<span><i style="background-image:url('${F+t.f}')"></i>${t.n}</span>`).join('')}</div>` : '';
   const chips = s.chips.map(c=>`<span class="chip ${s.hot&&c.includes('🔥')?'hot':''}">${c}</span>`).join('') + (s.warn?`<span class="chip warn">⚠ ${s.warn}</span>`:'');
   return `<div class="body"><h4>${s.artist}</h4>${s.sub?`<div style="color:var(--dim);font-size:.85rem;margin-top:-.3rem">${s.sub}</div>`:''}
-    <div class="venue">📍 ${s.venue} · ${when}</div><p class="desc">${s.desc}</p><div class="chips">${chips}</div></div>`;
+    <div class="venue">📍 ${s.venue} · ${when}</div><p class="desc">${s.desc}</p>${tel}<div class="chips">${chips}</div></div>`;
 }
 
 // timeline
@@ -494,7 +535,7 @@ function renderTL(el,list,key){
   });
 }
 const tl=document.getElementById('tl'), tl25=document.getElementById('tl25');
-renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24'); renderTL(document.getElementById('tl23'),SHOWS23,'23');
+renderTL(tl,SHOWS,'26'); renderTL(tl25,SHOWS25,'25'); renderTL(document.getElementById('tl24'),SHOWS24,'24'); renderTL(document.getElementById('tl23'),SHOWS23,'23'); renderTL(document.getElementById('tl22'),SHOWS22,'22'); renderTL(document.getElementById('tl17'),SHOWS17,'17');
 
 // stats
 const venues=new Set(SHOWS.map(s=>s.venue.split(' · ')[0]));
@@ -550,12 +591,12 @@ document.getElementById('podium').innerHTML=pods.map(([k,list],i)=>`<div class="
   <ul>${list.map(s=>{const d=parse(s.d);return `<li>${s.approx?MES[d.getMonth()]:d.getDate()+' '+MES3[d.getMonth()]} · ${s.venue.split(' · ')[0]}</li>`}).join('')}</ul></div>`).join('');
 
 // gran total
-const YEARS=[['2026',SHOWS,'#top','var(--a)'],['2025',SHOWS25,'#y2025','var(--c)'],['2024',SHOWS24,'#y2024','var(--b)'],['2023',SHOWS23,'#y2023','var(--d)']];
+const YEARS=[['2026',SHOWS,'#top','var(--a)'],['2025',SHOWS25,'#y2025','var(--c)'],['2024',SHOWS24,'#y2024','var(--b)'],['2023',SHOWS23,'#y2023','var(--d)'],['2022',SHOWS22,'#y2022','#ff8a3d'],['2017',SHOWS17,'#y2017','#7fe7ff']];
 const ALL=YEARS.flatMap(y=>y[1]).sort((a,b)=>a.d.localeCompare(b.d));
 const lugar=s=>s.venue.split(' · ')[0];
 const cuenta=f=>ALL.filter(f).length;
 document.getElementById('totalNum').dataset.to=ALL.length;
-document.getElementById('totalTxt').textContent='Del primero, '+ALL[0].artist+' en marzo de 2023, al último, '+ALL.at(-1).artist+' en diciembre de 2026.';
+document.getElementById('totalTxt').textContent='Del primero, '+ALL[0].artist+' en mayo de 2017, al último, '+ALL.at(-1).artist+' en diciembre de 2026.';
 const maxY=Math.max(...YEARS.map(y=>y[1].length));
 document.getElementById('yearBars').innerHTML=YEARS.map(([y,l,h,c])=>`<a href="${h}"><b>${y}</b><span style="width:${l.length/maxY*100}%;background:${c}">${l.length}</span></a>`).join('');
 const statsT=[
@@ -563,6 +604,7 @@ const statsT=[
   {big:cuenta(s=>lugar(s)==='Movistar Arena'),lbl:'veces en el Movistar Arena',tiny:'Tu segunda casa: el lugar que más pisaste.',c:'var(--a)'},
   {big:cuenta(s=>lugar(s)==='Estadio Monumental'),lbl:'veces en River',tiny:'The Weeknd, Roger Waters, Kendrick Lamar, Bad Bunny y AC/DC.',c:'var(--b)'},
   {big:cuenta(s=>/festival/i.test(s.sub+s.chips.join())),lbl:'festivales',tiny:'Lollapalooza, Masters of Rock, Quilmes Rock y Bajo Zero.',c:'var(--d)'},
+  {big:ALL.flatMap(s=>s.tel||[]).length,lbl:'teloneros',tiny:'Rata Blanca, CA7RIEL y Paco Amoroso, Cero* y Extreme. No suman al total.',c:'var(--c)'},
 ];
 document.getElementById('statsTotal').innerHTML=statsT.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
 const tallyT={};
@@ -586,7 +628,7 @@ document.querySelectorAll('.card,[data-to],#months').forEach(el=>io.observe(el))
 
 // lightbox
 const lb=document.getElementById('lb'), lbCard=document.getElementById('lbCard');
-document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24,'23':SHOWS23}[c.dataset.k]||SHOWS)[+c.dataset.i];
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(!c||c.closest('#lb')) return; const s=({'25':SHOWS25,'24':SHOWS24,'23':SHOWS23,'22':SHOWS22,'17':SHOWS17}[c.dataset.k]||SHOWS)[+c.dataset.i];
   lbCard.innerHTML=media(s,true)+bodyHTML(s); lb.classList.add('open');});
 const close=()=>lb.classList.remove('open');
 document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb)close()});
