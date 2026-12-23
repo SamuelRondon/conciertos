@@ -167,7 +167,7 @@
 <div class="year-sep" id="y2025">
   <span class="kicker">y antes de todo esto…</span>
   <div class="yy">2025</div>
-  <p>El año previo también tuvo lo suyo: Kendrick en River, Trueno en Ferro, Bandalos Chinos con revancha incluida y muchas noches de under. Las joyitas que encontré en tus correos.</p>
+  <p>El año previo también tuvo lo suyo: Kendrick en River, Dillom en Vélez, Trueno en Ferro, Bandalos Chinos con revancha incluida y muchas noches de under. Las joyitas que encontré en tus correos.</p>
 </div>
 
 <section id="stats25">
@@ -290,8 +290,8 @@ const SHOWS = [
     chips:['Venti','Festival · cuenta como 1 show','1ª edición','Micro desde CABA'] },
   { d:'2026-12-13', artist:'Dillom', sub:'La Nueva Violencia', venue:'Estadio Malvinas Argentinas · Paternal', art:'dillom.jpg', place:null,
     pal:['#ff3d6e','#000'], meme:'La Nueva Violencia, en vivo y en directo.',
-    desc:'Dillom presentando La Nueva Violencia en el Estadio Malvinas Argentinas, domingo 13 de diciembre. Entradas de campo compradas en 2025; el show se reprogramó y por fin llegó. El QR se habilitó ese mismo día.',
-    chips:['Enigma Tickets','Campo','Reprogramado'] },
+    desc:'Dillom presentando La Nueva Violencia en el Estadio Malvinas Argentinas, domingo 13 de diciembre. El show cambió de fecha y por fin llegó, casi un año después de Vélez. La entrada te llegó por Enigma cinco días antes.',
+    chips:['Enigma Tickets','Reprogramado'] },
   { d:'2026-12-18', artist:'CERO*', sub:'', venue:'C Art Media · Chacarita', art:'cero.jpg', place:null,
     pal:['#ffcc33','#8b6cff'], meme:'Tercer Cero* del año. Cierre de temporada.',
     desc:'El último del año: Cero* en C Art Media, viernes 18 de diciembre a las 19. Tercera vez con Cero* en 2026. Así se cierra un año.',
@@ -340,9 +340,13 @@ const SHOWS25 = [
     desc:'Trueno en el Estadio de Ferro, jueves 11 de diciembre, en el campo. Entrada comprada en agosto por Enigma.',
     chips:['Enigma Tickets','Campo · $57.500'], hot:true },
   { d:'2025-12-17', artist:'Duki', sub:'cierre del Ameri World Tour', venue:'Movistar Arena · Villa Crespo', art:'duki.jpg', place:'movistar.jpg',
-    pal:['#ff3d6e','#1a1a1a'], meme:'Duki cerrando el año. Sheesh.',
-    desc:'Duki cerrando su gira 2025 en el Movistar Arena (tocó el 17 y el 18 de diciembre), entrada general, puertas a las 19 y show a las 21. Así terminó tu 2025.',
+    pal:['#ff3d6e','#1a1a1a'], meme:'Duki cerrando la gira. Sheesh.',
+    desc:'Duki cerrando su gira 2025 en el Movistar Arena (tocó el 17 y el 18 de diciembre), entrada general, puertas a las 19 y show a las 21. Cuatro días antes de Dillom en Vélez.',
     chips:['Movistar Arena'], hot:true },
+  { d:'2025-12-21', artist:'Dillom', sub:'Cierre de la gira Por Cesárea', venue:'Estadio José Amalfitani · Vélez', art:'dillom.jpg', place:'velez.jpg',
+    pal:['#ff3d6e','#2a0010'], meme:'Dillom llenando Vélez. Por Cesárea, capítulo final.',
+    desc:'Dillom en su primer estadio, domingo 21 de diciembre, cerrando la gira de Por Cesárea ante unas 36 mil personas. Era en septiembre, se reprogramó y la espera valió: subieron Lali a cantar La carie y Juanse a tocar Enlace, y Pity Álvarez saludó desde las pantallas. Así terminó tu 2025.',
+    chips:['Enigma Tickets','Campo · $45.000','Reprogramado'], hot:true },
 ];
 SHOWS25.sort((a,b)=>a.d.localeCompare(b.d));
 const SHOWS24 = [
@@ -352,11 +356,11 @@ const SHOWS24 = [
     chips:['Ticketek','Campo · preventa 1'], hot:true },
   { d:'2024-06-20', artist:'Dillom', sub:'Por Cesárea', venue:'Luna Park · San Nicolás', art:'dillom.jpg', place:'lunapark.jpg',
     pal:['#ff3d6e','#2a0010'], meme:'Dillom en el Luna Park. Por Cesárea en vivo.',
-    desc:'Dillom presentando Por Cesárea en el Luna Park, jueves 20 de junio, feriado del Día de la Bandera. Era la segunda función, la que agregaron porque la primera se agotó en minutos. Tu primer Dillom: después vinieron el Movistar en agosto y el Malvinas Argentinas en 2026.',
+    desc:'Dillom presentando Por Cesárea en el Luna Park, jueves 20 de junio, feriado del Día de la Bandera. Era la segunda función, la que agregaron porque la primera se agotó en minutos. Tu primer Dillom: después vinieron el Movistar en agosto, Vélez en 2025 y el Malvinas Argentinas en 2026.',
     chips:['Luna Park','Entrada comprada por fuera'], hot:true },
   { d:'2024-08-25', artist:'Dillom', sub:'', venue:'Movistar Arena · Villa Crespo', art:'dillom.jpg', place:'movistar.jpg',
     pal:['#ff3d6e','#000'], meme:'Dillom otra vez, ahora en el Movistar.',
-    desc:'Dillom en el Movistar Arena, domingo 25 de agosto a las 21 hs, dos meses después del Luna Park. Dos años más tarde lo volviste a ver presentando La Nueva Violencia.',
+    desc:'Dillom en el Movistar Arena, domingo 25 de agosto a las 21 hs, dos meses después del Luna Park. Al año siguiente lo volviste a ver en Vélez, y en 2026 presentando La Nueva Violencia.',
     chips:['Movistar Arena'] },
   { d:'2024-09-09', artist:'Travis Scott', sub:'', venue:'Movistar Arena · Villa Crespo', art:'travis.jpg', place:'movistar.jpg',
     pal:['#c98a3d','#1a0f00'], meme:'Travis Scott un lunes. It’s lit.',
@@ -430,8 +434,8 @@ const v25=new Set(SHOWS25.map(s=>s.venue.split(' · ')[0]));
 const stats25=[
   {big:SHOWS25.length,lbl:'conciertos',tiny:'De abril a diciembre de 2025.',c:'var(--c)'},
   {big:v25.size,lbl:'lugares distintos',tiny:'De River y Ferro a Uniclub y Beatflow.',c:'var(--a)'},
-  {big:SHOWS25.filter(s=>s.d.startsWith('2025-12')).length,lbl:'shows en diciembre',tiny:'FRO! en Niceto, Trueno en Ferro y Duki en el Movistar, en diez días. Diciembre a full.',c:'var(--b)'},
-  {big:new Set(SHOWS25.filter(s=>/Estadio/.test(s.venue)).map(s=>s.venue.split(' · ')[0])).size,lbl:'estadios',tiny:'River, Obras y Ferro.',c:'var(--d)'},
+  {big:SHOWS25.filter(s=>s.d.startsWith('2025-12')).length,lbl:'shows en diciembre',tiny:'FRO! en Niceto, Trueno en Ferro, Duki en el Movistar y Dillom en Vélez, en dos semanas. Diciembre a full.',c:'var(--b)'},
+  {big:new Set(SHOWS25.filter(s=>/Estadio/.test(s.venue)).map(s=>s.venue.split(' · ')[0])).size,lbl:'estadios',tiny:'River, Obras, Ferro y Vélez.',c:'var(--d)'},
 ];
 document.getElementById('statsGrid25').innerHTML=stats25.map(s=>`<div class="stat" style="--accent:${s.c}"><div class="big" data-to="${s.big}">0</div><div class="lbl">${s.lbl}</div><div class="tiny">${s.tiny}</div></div>`).join('');
 
